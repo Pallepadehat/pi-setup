@@ -9,6 +9,7 @@ trust.json
 sessions/
 run-history.jsonl
 models.json
+git
 
 # Dependencies
 node_modules/
@@ -16,3 +17,4 @@ node_modules/
 # OS / editor noise
 .DS_Store
 *.log
+
