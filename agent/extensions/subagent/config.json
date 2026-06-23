@@ -1,0 +1,11 @@
+{
+  "parallel": {
+    "maxTasks": 250,
+    "concurrency": 250
+  },
+  "chain": {
+    "dynamicFanout": {
+      "maxItems": 250
+    }
+  }
+}

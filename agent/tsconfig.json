@@ -1,0 +1,27 @@
+{
+  // Editor-only config so VS Code/TS can resolve pi's runtime modules.
+  // ponytail: maps @earendil-works/* to the globally-installed pi package instead of duplicating it.
+  // If you bump the Node/nvm version, update the absolute paths below.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022"],
+    "types": ["node"],
+    "noImplicitAny": false,
+    "strict": false,
+    "skipLibCheck": true,
+    "paths": {
+      "@earendil-works/pi-coding-agent": [
+        "/Users/patrickjak/.nvm/versions/node/v22.22.2/lib/node_modules/@earendil-works/pi-coding-agent"
+      ],
+      "@earendil-works/pi-ai": [
+        "/Users/patrickjak/.nvm/versions/node/v22.22.2/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai"
+      ],
+      "@earendil-works/pi-tui": [
+        "/Users/patrickjak/.nvm/versions/node/v22.22.2/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-tui"
+      ]
+    }
+  },
+  "include": ["extensions/**/*.ts"]
+}
