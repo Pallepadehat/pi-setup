@@ -1,7 +1,7 @@
 {
-  "lastChangelogVersion": "0.79.10",
-  "defaultProvider": "ordbogen",
-  "defaultModel": "odin-2-l",
+  "lastChangelogVersion": "0.80.2",
+  "defaultProvider": "openai-codex",
+  "defaultModel": "gpt-5.5",
   "defaultThinkingLevel": "high",
   "enableInstallTelemetry": false,
   "theme": "github-dark-default",
