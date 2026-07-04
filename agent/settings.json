@@ -1,14 +1,17 @@
 {
-  "lastChangelogVersion": "0.80.2",
+  "lastChangelogVersion": "0.80.3",
   "defaultProvider": "ordbogen",
   "defaultModel": "odin-2-l",
-  "defaultThinkingLevel": "high",
+  "defaultThinkingLevel": "minimal",
   "enableInstallTelemetry": false,
   "theme": "github-dark-default",
   "packages": [
     "npm:pi-web-access",
     "npm:pi-ask-user",
     "npm:pi-subagents",
-    "git:github.com/DietrichGebert/ponytail"
+    "git:github.com/DietrichGebert/ponytail",
+    "npm:pi-intercom",
+    "npm:pi-prompt-template-model",
+    "npm:pi-mcp-adapter"
   ]
 }

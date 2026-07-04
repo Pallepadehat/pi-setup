@@ -1,0 +1,1374 @@
+{
+  "version": 1,
+  "servers": {
+    "xcode": {
+      "configHash": "157343b6856f6c5cc23e29d4eb35c43e05f532e584912bdd7b36d003730313eb",
+      "tools": [
+        {
+          "name": "InvokeDebuggerCommand",
+          "description": "Sends an lldb command to Xcode's active debugging session and returns the output.\nThe process must already be running with the debugger attached. You can use the\nRunProject tool with attachDebugger=true, if it isn't running and debugged already.\n\nSend any lldb command: 'bt', 'po variable', 'breakpoint set -n main', 'continue',\n'thread step-over', 'frame variable', etc. The command runs in the same lldb session\nas Xcode's debug console, so the agent and Xcode UI share the same debugging state.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "command": {
+                "description": "The lldb command to execute in Xcode's active debug session (e.g., 'bt', 'po self', 'breakpoint set -n viewDidLoad', 'continue', 'thread step-over', 'frame variable').",
+                "type": "string"
+              },
+              "tabIdentifier": {
+                "description": "The workspace tab identifier",
+                "type": "string"
+              },
+              "timeout": {
+                "description": "Maximum seconds to wait for the command to complete. Default: 30. Increase for commands that resume execution (e.g., 'continue').",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "tabIdentifier",
+              "command"
+            ]
+          }
+        },
+        {
+          "name": "StringCatalogContext",
+          "description": "Returns context and the source language value for a given string in the String Catalog. The sourceValues field contains the text that must be translated. Before calling this tool, you MUST activate the `xcode-integration:translation` skill. Do not call this tool without first loading that skill's instructions.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "filePath": {
+                "description": "The path to the String Catalog",
+                "type": "string"
+              },
+              "stringKey": {
+                "description": "String key for which to get context for",
+                "type": "string"
+              },
+              "tabIdentifier": {
+                "description": "The workspace tab identifier",
+                "type": "string"
+              },
+              "targetLocaleIdentifier": {
+                "description": "The locale identifier for which you want to translate",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tabIdentifier",
+              "filePath",
+              "stringKey",
+              "targetLocaleIdentifier"
+            ]
+          }
+        },
+        {
+          "name": "XcodeMV",
+          "description": "Moves or renames files and directories in the project navigator with support for filesystem operations.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "destinationPath": {
+                "description": "Project navigator relative path for the destination (for move) or new name (for rename)",
+                "type": "string"
+              },
+              "operation": {
+                "description": "The type of move operation to perform",
+                "enum": [
+                  "move",
+                  "copy"
+                ],
+                "properties": {
+                  "rawValue": {
+                    "description": "Move operation type",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "rawValue"
+                ],
+                "type": "object"
+              },
+              "overwriteExisting": {
+                "description": "Whether to overwrite existing files at the destination",
+                "type": "boolean"
+              },
+              "sourcePath": {
+                "description": "Project navigator relative path of the source item to move/rename",
+                "type": "string"
+              },
+              "tabIdentifier": {
+                "description": "The workspace tab identifier",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tabIdentifier",
+              "sourcePath",
+              "destinationPath"
+            ]
+          }
+        },
+        {
+          "name": "XcodeListWindows",
+          "description": "Lists the current Xcode windows and their workspace information",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          }
+        },
+        {
+          "name": "StringCatalogRead",
+          "description": "Returns string keys grouped by translation state for the requested locale. Before calling this tool, you MUST activate the `xcode-integration:translation-coordinator` skill. Do not call this tool without first loading that skill's instructions.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "filePath": {
+                "description": "The path to the String Catalog",
+                "type": "string"
+              },
+              "keyLimit": {
+                "description": "Maximum number of keys to return",
+                "type": "integer"
+              },
+              "offset": {
+                "description": "Number of keys to skip before returning results",
+                "type": "integer"
+              },
+              "requestedState": {
+                "description": "The translation state to retrieve keys for",
+                "type": "string"
+              },
+              "tabIdentifier": {
+                "description": "The workspace tab identifier",
+                "type": "string"
+              },
+              "targetLocaleIdentifier": {
+                "description": "Locale identifier to check translations for",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tabIdentifier",
+              "filePath",
+              "targetLocaleIdentifier"
+            ]
+          }
+        },
+        {
+          "name": "DeviceInteractionInstallAndRun",
+          "description": "Builds, installs, and starts the current application on the currently targeted device.\n\nCall this action to install the application on the currently targeted device and start it\nso subsequent interaction calls will have the most up to date version.\nInvoke this every time you modify a project, change the target device, or the previous\ndebug session has been disconnected and application logs are missing.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "commandLineArguments": {
+                "description": "Arguments that the application should be run with. Can include '$(inherited)' placeholder string for scheme-provided arguments",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "environmentVariables": {
+                "description": "Environment variables that the application should be run with. Can contain '$(inherited)' as a key to include scheme-provided environment variables",
+                "type": "object"
+              },
+              "interactionSessionKey": {
+                "description": "Device Interaction session identifier that initiates this call. Taken from Start Device Interaction Session",
+                "type": "string"
+              },
+              "tabIdentifier": {
+                "description": "The workspace tab identifier",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tabIdentifier",
+              "interactionSessionKey"
+            ]
+          }
+        },
+        {
+          "name": "DeviceInteractionStartSession",
+          "description": "Prepares a runtime for iOS interaction. This should be called as early as possible if device interaction will be needed.\n\nInvoke this tool if you are going to perform runtime verification on a device/simulator.\nThis tool finds and (if necessary) boots a desired device. The action may take time,\nso this should be invoked early in the process to prepare the device in parallel with ongoing feature development.\nKeeping the session open is expensive, so call DeviceInteractionEndSession to close the session once\ninteraction is finished.\n\nDo NOT call this if the application you are working on cannot be built and installed on an iOS device.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "deviceIdentifier": {
+                "description": "The UUID/ECID/name/OS version/type of the device to perform interaction. Accepts any values and tries to match the best candidate.",
+                "type": "string"
+              },
+              "sessionIdentifier": {
+                "description": "Unique human-friendly identifier for this session (e.g. \"Verify Login Flow\"). Used in logs and UI - use Title Case.",
+                "type": "string"
+              },
+              "tabIdentifier": {
+                "description": "The workspace tab identifier",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tabIdentifier",
+              "sessionIdentifier"
+            ]
+          }
+        },
+        {
+          "name": "StopProject",
+          "description": "Stops the currently running app in Xcode, equivalent to pressing the Stop button (Cmd+.).\nIf no app is currently running, reports that there is nothing to stop.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "tabIdentifier": {
+                "description": "The workspace tab identifier",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tabIdentifier"
+            ]
+          }
+        },
+        {
+          "name": "GetConsoleOutput",
+          "description": "Retrieves console output (stdout, stderr, OSLog) from a running or completed app launch session. Supports regex filtering, severity filtering, and context extraction. Use this to analyze app logs, debug issues, find errors, or understand app behavior.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "contextLines": {
+                "description": "Number of context lines to include around pattern matches (like grep -C). Use this with 'pattern' to see surrounding context. Default: 0",
+                "type": "integer"
+              },
+              "includeMetadata": {
+                "description": "Include detailed OSLog metadata (subsystem, category, pid, tid, sender info). Only applies to OSLog items. Default: false",
+                "type": "boolean"
+              },
+              "launchSessionReference": {
+                "description": "Optional launch session reference. Omit to use the current/most recent launch session.",
+                "type": "string"
+              },
+              "oslogSeverity": {
+                "description": "Filter OSLog by severity levels. Array of: 'error', 'fault', 'info', 'debug', 'default'. Only filters OSLog items, not stdout/stderr. Omit to include all severities.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "outputType": {
+                "description": "Type of output to retrieve: 'stdio' (stdout/stderr only), 'oslog' (OSLog only), or 'all' (both). Default: 'all'",
+                "enum": [
+                  "stdio",
+                  "oslog",
+                  "all"
+                ],
+                "type": "string"
+              },
+              "pattern": {
+                "description": "Optional regex pattern to filter console output. Uses full regex syntax (e.g., 'error.*failed', 'Exception.*\\n.*at line'). Filters both stdout/stderr text and OSLog message content.",
+                "type": "string"
+              },
+              "tabIdentifier": {
+                "description": "The workspace tab identifier",
+                "type": "string"
+              },
+              "tailLimit": {
+                "description": "Maximum number of lines to return from the END of output (tail behavior). Returns the last N lines. Default: 500.",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "tabIdentifier"
+            ]
+          }
+        },
+        {
+          "name": "RunAllTests",
+          "description": "Runs all tests from the active scheme's active test plan",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "tabIdentifier": {
+                "description": "The workspace tab identifier",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tabIdentifier"
+            ]
+          }
+        },
+        {
+          "name": "XcodeSwitchRunDestination",
+          "description": "Changes the active run destination for the currently active scheme. The active scheme is left unchanged. Pass the destination's `displayTitle` (the disambiguated label shown in the Xcode picker). Valid sources: any `displayTitle` field returned by XcodeListRunDestinations, the list tool's `activeDestinationDisplayTitle` field, this tool's own `activeDestinationDisplayTitle` from a prior call, or XcodeSwitchScheme's `activeDestinationDisplayTitle` field — outputs from any of these chain back into this parameter without re-listing. Refuses to switch to a destination that is not eligible for the active scheme and reports the framework's reason. The output reflects Xcode's post-switch state.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "displayTitle": {
+                "description": "The destination's `displayTitle` — the disambiguated label shown in the Xcode picker. Round-trips through any of these prior tool outputs without needing a fresh XcodeListRunDestinations call: this tool's own `activeDestinationDisplayTitle`, XcodeSwitchScheme's `activeDestinationDisplayTitle`, or any `displayTitle` / `activeDestinationDisplayTitle` from XcodeListRunDestinations.",
+                "type": "string"
+              },
+              "tabIdentifier": {
+                "description": "The workspace tab identifier.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tabIdentifier",
+              "displayTitle"
+            ]
+          }
+        },
+        {
+          "name": "XcodeUpdate",
+          "description": "Edits files in the Xcode project by replacing text content. Works on Xcode project structure paths, not filesystem paths. IMPORTANT: The tool will fail if filePath, oldString, or newString parameters are missing. Input oldString and newString use literal characters e.g. if XcodeRead shows \\\\d, use \\d in parameters to match it.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "filePath": {
+                "description": "REQUIRED: The path to the file to modify within the Xcode project organization (e.g., 'ProjectName/Sources/MyFile.swift')",
+                "type": "string"
+              },
+              "newString": {
+                "description": "REQUIRED: The text to replace it with, must be different from oldString",
+                "type": "string"
+              },
+              "oldString": {
+                "description": "REQUIRED: The text to replace",
+                "type": "string"
+              },
+              "replaceAll": {
+                "description": "Replace all occurrences of oldString (default false)",
+                "type": "boolean"
+              },
+              "tabIdentifier": {
+                "description": "The workspace tab identifier",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tabIdentifier",
+              "filePath",
+              "oldString",
+              "newString"
+            ]
+          }
+        },
+        {
+          "name": "XcodeGrep",
+          "description": "Searches for text patterns in files within the Xcode project structure using regex. Works on Xcode project organization, not filesystem structure. CRITICAL: Must include a 'pattern' argument - this tool will fail without it. Input pattern uses standard regex syntax, not JSON escaping. To find \\d in source code, use pattern \\\\d. Output results are JSON-encoded e.g. backslashes, quotes, and newlines appear escaped (\\\\, \\\", \\n).",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "glob": {
+                "description": "Only search files matching this pattern",
+                "type": "string"
+              },
+              "headLimit": {
+                "description": "Stop after N results",
+                "type": "integer"
+              },
+              "ignoreCase": {
+                "description": "Ignore case when matching",
+                "type": "boolean"
+              },
+              "linesAfter": {
+                "description": "Show N lines after each match for context",
+                "type": "integer"
+              },
+              "linesBefore": {
+                "description": "Show N lines before each match for context",
+                "type": "integer"
+              },
+              "linesContext": {
+                "description": "Show N lines both before and after each match",
+                "type": "integer"
+              },
+              "multiline": {
+                "description": "Allow patterns to span multiple lines",
+                "type": "boolean"
+              },
+              "outputMode": {
+                "description": "What to return: content, files_with_matches, or count (default: files_with_matches)",
+                "enum": [
+                  "content",
+                  "filesWithMatches",
+                  "count"
+                ],
+                "type": "string"
+              },
+              "path": {
+                "description": "Where to search - file or directory in project (defaults to root)",
+                "type": "string"
+              },
+              "pattern": {
+                "description": "Text to search for using regex. REQUIRED: Must include a 'pattern' argument - this tool will fail without it.",
+                "type": "string"
+              },
+              "showLineNumbers": {
+                "description": "Show line numbers with results (content mode only)",
+                "type": "boolean"
+              },
+              "tabIdentifier": {
+                "description": "The workspace tab identifier",
+                "type": "string"
+              },
+              "type": {
+                "description": "Shortcut for common file types (swift, js, py, etc.)",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tabIdentifier",
+              "pattern"
+            ]
+          }
+        },
+        {
+          "name": "RunCodeSnippet",
+          "description": "Builds and runs a snippet of code in the context of a specific file and waits until results are available. This tool is available for source files in targets that build applications, frameworks, libraries, or command line executables. The output consists of the console output generated by the `print` statements contained in the provided snippet.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "codeSnippet": {
+                "description": "The code snippet that should be run within the context of the specified Swift file.",
+                "type": "string"
+              },
+              "purpose": {
+                "description": "A short human-readable description of the purpose of running this code snippet. Do NOT use the word 'test' in this string, because that is misleading and could make the user think that this functionality is related to testing.",
+                "type": "string"
+              },
+              "sourceFilePath": {
+                "description": "The path to a Swift source file within the Xcode project organization (e.g., 'ProjectName/Sources/MyFile.swift') whose context the code snippet will have access to (including `fileprivate` declarations).",
+                "type": "string"
+              },
+              "tabIdentifier": {
+                "description": "The workspace tab identifier.",
+                "type": "string"
+              },
+              "timeout": {
+                "description": "The time in seconds to wait for the running of the snippet to complete. Defaults to 600 seconds.",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "tabIdentifier",
+              "codeSnippet",
+              "sourceFilePath",
+              "purpose"
+            ]
+          }
+        },
+        {
+          "name": "XcodeListNavigatorIssues",
+          "description": "Lists the currently known issues shown Xcode's Issue Navigator UI in the workspace. These issues include those that have been discovered since the last build, and also issues like package resolution problems and workspace configuration issues. You can filter the issues to include by file name, glob, or severity. Use this tool when you want to list all the users the user can see in the workspace UI.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "glob": {
+                "description": "Glob to filter the returned issues. Will match against the 'path' field.",
+                "type": "string"
+              },
+              "pattern": {
+                "description": "Regex to filter the returned issues. Will match against the 'message' field.",
+                "type": "string"
+              },
+              "severity": {
+                "description": "Limit the returned issues to those that have the specified severity or higher. Valid values in order of decreasing severity are 'error', 'warning', 'remark'. Defaults to 'error'.",
+                "type": "string"
+              },
+              "tabIdentifier": {
+                "description": "The workspace tab identifier",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tabIdentifier"
+            ]
+          }
+        },
+        {
+          "name": "RunProject",
+          "description": "Builds and runs the current scheme in Xcode, equivalent to pressing the Run button (Cmd+R).\nReturns when the app has launched and is running.\nUse the InvokeDebuggerCommand tool to debug the app (make sure to run with attachDebugger=true).\nUse the GetConsoleOutput tool to read the app's console output.\nUse the StopProject tool to stop the app, when finished.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "attachDebugger": {
+                "description": "Whether to attach the debugger to the launched process. Defaults to false.",
+                "type": "boolean"
+              },
+              "tabIdentifier": {
+                "description": "The workspace tab identifier",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tabIdentifier"
+            ]
+          }
+        },
+        {
+          "name": "XcodeWrite",
+          "description": "Creates or overwrites files with content in the Xcode project. Works on Xcode project structure paths, not filesystem paths. Automatically adds new files to the project structure. Both filePath and content parameters are required. Input content uses literal characters e.g. if XcodeRead shows \\\\d, use \\d in the content parameter to write it.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "content": {
+                "description": "REQUIRED: The content to write to the file",
+                "type": "string"
+              },
+              "filePath": {
+                "description": "REQUIRED: The path to the file within the Xcode project organization (e.g., 'ProjectName/Sources/MyFile.swift')",
+                "type": "string"
+              },
+              "tabIdentifier": {
+                "description": "The workspace tab identifier (required)",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tabIdentifier",
+              "filePath",
+              "content"
+            ]
+          }
+        },
+        {
+          "name": "RenderPreview",
+          "description": "Builds and renders a Preview and waits until a snapshot of the resulting UI is available.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "previewCanvasControlOverrides": {
+                "description": "Optional overrides for the canvas controls, only applicable to preview types that support each kind of canvas control. Use the `supportedCanvasControlOverrides` field of the output of a previous invocation of this tool to get the available canvas control overrides and their supported values.",
+                "properties": {
+                  "timelineIndex": {
+                    "description": "A zero-based timestop index to render for previews that vary across a timeline, such as a Widget or a Live Activity. This index represents a sequence number rather than a specific clock time. This parameter is only meaningful for previews that return a list of indexes in the `timelineIndexes` field of `supportedCanvasControlOverrides` of the same invocation of this tool for the same active scheme and run destination. If no index is provided, the first preview in the timeline is rendered. This parameter is ignored for previews that don't have a timeline. ",
+                    "type": "integer"
+                  },
+                  "toggleState": {
+                    "description": "The boolean state of a toggle control for previews that have one, such as a Live Activity. This parameter is only meaningful for previews that return a toggle state in the `toggleState` field of `supportedCanvasControlOverrides` of the same invocation of this tool for the same active scheme and run destination. If no state is provided, the first state in the toggle state list is rendered. This parameter is ignored for previews that don't have a toggle control.",
+                    "type": "boolean"
+                  }
+                },
+                "required": [],
+                "type": "object"
+              },
+              "previewDefinitionIndexInFile": {
+                "description": "The zero based index of the #Preview macro or PreviewProvider struct definition in the source file counting from the top. Defaults to 0, i.e. the first one.",
+                "type": "integer"
+              },
+              "previewLocalizationOverride": {
+                "description": "A locale identifier to preview in (e.g. \"fr\", \"ja\"). Use a value that was returned in the `supportedLocalizations` field by a previous invocation of this tool.",
+                "type": "string"
+              },
+              "previewVariantOverrides": {
+                "description": "A dictionary mapping variant group names to variant names for any preview variants that should be overridden. Use keys and values that were returned in the `supportedPreviewVariantOverrides` field by a previous invocation of this tool for the same active scheme and run destination.",
+                "type": "object"
+              },
+              "sourceFilePath": {
+                "description": "The path to the file within the Xcode project organization (e.g., 'ProjectName/Sources/MyFile.swift')",
+                "type": "string"
+              },
+              "tabIdentifier": {
+                "description": "The workspace tab identifier",
+                "type": "string"
+              },
+              "timeout": {
+                "description": "The time in seconds to wait for the rendering of the preview to complete. Defaults to 120 seconds.",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "tabIdentifier",
+              "sourceFilePath"
+            ]
+          }
+        },
+        {
+          "name": "XcodeGlob",
+          "description": "Finds files in the Xcode project structure matching wildcard patterns. Works on Xcode project organization, not filesystem structure. Example patterns: '*.swift', '**/*.json', 'src/**/*.{swift,m}'. If no pattern is provided, defaults to '**/*' (all files).",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "description": "Which project directory to search in (optional, defaults to root)",
+                "type": "string"
+              },
+              "pattern": {
+                "description": "File matching pattern using wildcards (* ** ? [abc] {swift,m}). Examples: '*.swift', '**/*.json', 'src/**/*.{swift,m}'. Defaults to '**/*' if not provided.",
+                "type": "string"
+              },
+              "tabIdentifier": {
+                "description": "The workspace tab identifier",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tabIdentifier"
+            ]
+          }
+        },
+        {
+          "name": "DocumentationSearch",
+          "description": "Searches Apple Developer Documentation using semantic matching.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "frameworks": {
+                "description": "Framework(s) to search in. Searches all frameworks if not specified.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "query": {
+                "description": "The search query",
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ]
+          }
+        },
+        {
+          "name": "XcodeLS",
+          "description": "Lists files and directories in the Xcode project structure at the specified path. Works on Xcode project organization, not filesystem structure.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "ignore": {
+                "description": "Skip files/folders matching these patterns",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "path": {
+                "description": "The project path to browse (e.g., 'ProjectName/Sources/')",
+                "type": "string"
+              },
+              "recursive": {
+                "description": "Recursively list all files (truncated to 100 lines). Default: true",
+                "type": "boolean"
+              },
+              "tabIdentifier": {
+                "description": "The workspace tab identifier",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tabIdentifier",
+              "path"
+            ]
+          }
+        },
+        {
+          "name": "XcodeListRunDestinations",
+          "description": "Lists run destinations available for the currently active scheme, grouped the same way the Xcode picker groups them (Devices, Simulators, Build, Incompatible, etc.), and identifies which one is active. Each entry includes the destination's `displayTitle` (matching the Xcode toolbar label and the unambiguous handle for XcodeSwitchRunDestination), its group, eligibility status, platform, OS version, architecture, and SDK display name. By default, destinations in the 'Incompatible' group are omitted from the inline list to save context (the `groups` summary still reports their count and the full file at fullRunDestinationListPath still contains them). Pass `includeIncompatible: true` to include them inline. The inline list is capped at 40 entries in both modes, with the active destination listed first; the complete list is always available via fullRunDestinationListPath.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "includeIncompatible": {
+                "description": "When true, destinations in the 'Incompatible' group are included in the inline `destinations` array. When false or omitted (the default), they are skipped to save context but are still counted in the `groups` summary and listed in fullRunDestinationListPath.",
+                "type": "boolean"
+              },
+              "tabIdentifier": {
+                "description": "The workspace tab identifier.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tabIdentifier"
+            ]
+          }
+        },
+        {
+          "name": "GetBuildLog",
+          "description": "Gets the log of the current or most recently finished build. You can choose which build log entries to include by specifying the severity of any issues emitted by the build task represented by the entry. You can also filter by message regex pattern or file glob pattern. The response also indicates whether the build is currently in progress.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "glob": {
+                "description": "Glob to filter the returned build log entries. Will match against the 'path' field of any emitted issues, as well as against the location of any build task.",
+                "type": "string"
+              },
+              "pattern": {
+                "description": "Regex to filter the returned build log entries. Will match against the 'message' field of any emitted issues, as well as the task description, command line, and console output of any build tasks.",
+                "type": "string"
+              },
+              "severity": {
+                "description": "Limit the output of build log entries to those that emitted issues of the specified severity or higher. Valid values in order of decreasing severity are 'error', 'warning', 'remark'. Defaults to 'error'.",
+                "enum": [
+                  "remark",
+                  "warning",
+                  "error"
+                ],
+                "type": "string"
+              },
+              "tabIdentifier": {
+                "description": "The workspace tab identifier",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tabIdentifier"
+            ]
+          }
+        },
+        {
+          "name": "GetTopCrashIssues",
+          "description": "    Retrieve the top crash signatures for an app from Apple's crash reporting service.\n    Returns crash signatures sorted by device count (number of unique devices affected) for the last 14 days.\n    Use this tool to identify and prioritize the most impactful crashes in your app.\n    If no `bundle_id` is provided, automatically resolves from the active scheme's target. `bundle_id` is case sensitive and capitalization matters.\n    If no `platform` is provided, automatically resolves from the app's supported platforms and the active run destination. Supported platform values: 'iOS', 'macOS', 'watchOS', 'tvOS', 'visionOS'.\n    If no `app_version` is provided, returns crashes across all versions. If provided, filters to that specific version.\n    Use `is_beta` to specify TestFlight (true) or App Store (false) data. If not provided, returns data from both release channels.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "app_version": {
+                "description": "The app version to filter by (e.g., 4.6). If not provided, returns crashes across all versions for the last 14 days.",
+                "type": "string"
+              },
+              "bundle_id": {
+                "description": "The bundle identifier of the app (e.g., com.apple.Playgrounds). If not provided, automatically resolved from the active scheme's target.",
+                "type": "string"
+              },
+              "count": {
+                "description": "Number of top crash signatures to return. Use 1 when the user asks for their 'top crash' (singular). Defaults to 5 when not specified or when the user asks for 'top crashes' (plural).",
+                "type": "integer"
+              },
+              "is_beta": {
+                "description": "Whether to fetch TestFlight (true) or App Store (false) data. If not provided, returns data from both release channels.",
+                "type": "boolean"
+              },
+              "platform": {
+                "description": "The platform to query (e.g., 'iOS', 'macOS', 'watchOS', 'tvOS', 'visionOS'). If not provided, automatically resolved from the active run destination.",
+                "type": "string"
+              },
+              "tabIdentifier": {
+                "description": "The workspace tab identifier",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tabIdentifier"
+            ]
+          }
+        },
+        {
+          "name": "DeviceInteractionEndSession",
+          "description": "Closes previous device session created in DeviceInteractionStartSession.\n        \nCall this action once you have finished interacting with a device.\nKeeping a device interaction session alive is expensive and affects the user-facing UI.\nIt is crucial to close the session when not in use.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "interactionSessionKey": {
+                "description": "Device Interaction session to close. Taken from Start Device Interaction Session",
+                "type": "string"
+              }
+            },
+            "required": [
+              "interactionSessionKey"
+            ]
+          }
+        },
+        {
+          "name": "XcodeRefreshCodeIssuesInFile",
+          "description": "Retrieves current compiler diagnostics (errors, warnings, notes) for a file in the Xcode project. Returns formatted diagnostic information including severity levels and messages.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "filePath": {
+                "description": "The path to the file within the Xcode project organization (e.g., 'ProjectName/Sources/MyFile.swift')",
+                "type": "string"
+              },
+              "tabIdentifier": {
+                "description": "The workspace tab identifier",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tabIdentifier",
+              "filePath"
+            ]
+          }
+        },
+        {
+          "name": "GetTopFieldPerformanceIssues",
+          "description": "    Analyze app performance and identify performance regressions across different diagnostic types.\n    Use this tool to investigate or analyze performance issues by querying Apple's field report APIs.\n    Supported diagnostic types: `launches` (app launch performance), `hangs` (app hang issues), `diskwrites` (disk write performance), `energy` (CPU/energy usage).\n    If no `bundle_id` is provided, automatically resolves from the active scheme's target. `bundle_id` is case sensitive and capitalization matters.\n    If no `platform` is provided, automatically resolves from the app's supported platforms and the active run destination. Supported platform values depend on the diagnostic type (e.g., 'iOS', 'macOS', 'watchOS', 'tvOS', 'visionOS').\n    Some diagnostic types (e.g., energy) support both App Store and TestFlight data. Use `is_beta` to specify which release channel to query. If not provided, auto-detected from the app version when possible.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "app_version": {
+                "description": "The app version (e.g., 4.6). If not provided, returns a list of available versions to choose from.",
+                "type": "string"
+              },
+              "bundle_id": {
+                "description": "The bundle identifier of the app (e.g., com.apple.Playgrounds). If not provided, automatically resolved from the active scheme's target.",
+                "type": "string"
+              },
+              "diagnostic_type": {
+                "description": "The type of performance diagnostic to retrieve. Supported values: 'launches', 'hangs', 'diskwrites', 'energy'",
+                "type": "string"
+              },
+              "is_beta": {
+                "description": "Whether to fetch TestFlight (true) or App Store (false) data. If not provided, auto-detected from the app version when possible. For diagnostic types that support both (e.g., energy), you will be asked to choose if it cannot be determined.",
+                "type": "boolean"
+              },
+              "platform": {
+                "description": "The platform to query (e.g., 'iOS', 'macOS', 'watchOS', 'tvOS', 'visionOS'). Supported values depend on the diagnostic type. If not provided, automatically resolved from the active run destination.",
+                "type": "string"
+              },
+              "tabIdentifier": {
+                "description": "The workspace tab identifier",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tabIdentifier",
+              "diagnostic_type"
+            ]
+          }
+        },
+        {
+          "name": "GetCrashIssueLogs",
+          "description": "    Get detailed crash logs, expert triage knowledge, and actionable recommendations for a specific crash signature.\n    Use this after GetTopCrashIssues to drill down into specific crash issues.\n    Returns raw crash log text along with domain-specific analysis guidance from expert triage documents.\n    If no `bundle_id` is provided, automatically resolves from the active scheme's target. `bundle_id` is case sensitive and capitalization matters.\n    If no `platform` is provided, automatically resolves from the app's supported platforms and the active run destination. Supported platform values: 'iOS', 'macOS', 'watchOS', 'tvOS', 'visionOS'.\n    Use `is_beta` to specify TestFlight (true) or App Store (false) data. If not provided, fetches data from both release channels.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "app_version": {
+                "description": "The app version to filter crash logs by (e.g., 4.6). If not provided, returns logs across all versions.",
+                "type": "string"
+              },
+              "bundle_id": {
+                "description": "The bundle identifier of the app (e.g., com.apple.Playgrounds). If not provided, automatically resolved from the active scheme's target.",
+                "type": "string"
+              },
+              "is_beta": {
+                "description": "Whether to fetch TestFlight (true) or App Store (false) data. If not provided, fetches data from both release channels.",
+                "type": "boolean"
+              },
+              "platform": {
+                "description": "The platform to query (e.g., 'iOS', 'macOS', 'watchOS', 'tvOS', 'visionOS'). If not provided, automatically resolved from the active run destination.",
+                "type": "string"
+              },
+              "signature_name": {
+                "description": "The human-readable crash signature name from GetTopCrashIssues",
+                "type": "string"
+              },
+              "tabIdentifier": {
+                "description": "The workspace tab identifier",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tabIdentifier",
+              "signature_name"
+            ]
+          }
+        },
+        {
+          "name": "XcodeMakeDir",
+          "description": "Creates directories and groups in the Xcode project structure.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "directoryPath": {
+                "description": "Project navigator relative path for the directory to create",
+                "type": "string"
+              },
+              "tabIdentifier": {
+                "description": "The workspace tab identifier",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tabIdentifier",
+              "directoryPath"
+            ]
+          }
+        },
+        {
+          "name": "XcodeListSchemes",
+          "description": "Lists all schemes available in the current Xcode workspace and identifies which one is currently\nactive. Each entry includes the scheme's name, its sharing status (shared vs. user-only), and the\nproject or workspace container that holds it. Inline results are limited to 100\nschemes with the active scheme listed first; the complete list is always written to\nfullSchemeListPath in grep-friendly format with keys like SCHEME_NAME, DISAMBIGUATED_NAME,\nIS_ACTIVE, IS_SHARED, and CONTAINER_NAME. Use the XcodeSwitchScheme tool to change the active scheme.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "tabIdentifier": {
+                "description": "The workspace tab identifier.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tabIdentifier"
+            ]
+          }
+        },
+        {
+          "name": "XcodeRead",
+          "description": "Reads the contents of a file within the Xcode project organization. Returns content in cat -n format with line numbers. Supports reading up to 600 lines by default with optional offset and limit parameters for large files. Output is JSON-encoded e.g. backslashes, quotes, and newlines appear escaped (\\\\, \\\", \\n). Account for this when interpreting file content.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "filePath": {
+                "description": "The path to the file within the Xcode project organization (e.g., 'ProjectName/Sources/MyFile.swift')",
+                "type": "string"
+              },
+              "limit": {
+                "description": "The number of lines to read (only provide if the file is too large to read at once)",
+                "type": "integer"
+              },
+              "offset": {
+                "description": "The line number to start reading from (only provide if the file is too large to read at once)",
+                "type": "integer"
+              },
+              "tabIdentifier": {
+                "description": "The workspace tab identifier",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tabIdentifier",
+              "filePath"
+            ]
+          }
+        },
+        {
+          "name": "XcodeGetCurrentFile",
+          "description": "Gets information about the currently active file in the Xcode editor including file path, content, and selection. Returns content in cat -n format with line numbers. Supports reading up to 600 lines by default with optional offset and limit parameters for large files.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "includeContent": {
+                "description": "Whether to include file content in the response",
+                "type": "boolean"
+              },
+              "includeSelection": {
+                "description": "Whether to include current selection information",
+                "type": "boolean"
+              },
+              "limit": {
+                "description": "The number of lines to read (only provide if the file is too large to read at once)",
+                "type": "integer"
+              },
+              "offset": {
+                "description": "The line number to start reading from (only provide if the file is too large to read at once)",
+                "type": "integer"
+              },
+              "tabIdentifier": {
+                "description": "Identifier for the workspace tab",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tabIdentifier"
+            ]
+          }
+        },
+        {
+          "name": "GetFieldPerformanceIssueLogs",
+          "description": "Get detailed logs, performance data, expert triage knowledge, and actionable recommendations for specific field performance issue.\nUse this after GetTopFieldPerformanceIssues to drill down into specific performance issues.\nThis tool provides detailed performance diagnostics including stack traces, timeline data, and domain-specific analysis guidance from expert triage documents.\nSupported diagnostic types: `launches` (app launch performance), `hangs` (app hang issues), `diskwrites` (disk write performance), `energy` (CPU/energy usage).\nIf no `bundle_id` is provided, automatically resolves from the active scheme's target. `bundle_id` is case sensitive and capitalization matters.\nIf no `platform` is provided, automatically resolves from the app's supported platforms and the active run destination. Supported platform values depend on the diagnostic type (e.g., 'iOS', 'macOS', 'watchOS', 'tvOS', 'visionOS').\nSome diagnostic types (e.g., energy) support both App Store and TestFlight data. Use `is_beta` to specify which release channel to query. If not provided, auto-detected from the app version.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "app_version": {
+                "description": "The app version (e.g., 13.14.0)",
+                "type": "string"
+              },
+              "bundle_id": {
+                "description": "The bundle identifier of the app (e.g., com.toyopagroup.picaboo). If not provided, automatically resolved from the active scheme's target.",
+                "type": "string"
+              },
+              "diagnostic_type": {
+                "description": "The type of performance diagnostic to retrieve. Supported values: 'launches', 'hangs', 'diskwrites', 'energy'",
+                "type": "string"
+              },
+              "is_beta": {
+                "description": "Whether to fetch TestFlight (true) or App Store (false) data. If not provided, auto-detected from the app version.",
+                "type": "boolean"
+              },
+              "platform": {
+                "description": "The platform to query (e.g., 'iOS', 'macOS', 'watchOS', 'tvOS', 'visionOS'). Supported values depend on the diagnostic type. If not provided, automatically resolved from the active run destination.",
+                "type": "string"
+              },
+              "signature_name": {
+                "description": "The human-readable signature name from GetTopFieldPerformanceIssues",
+                "type": "string"
+              },
+              "tabIdentifier": {
+                "description": "The workspace tab identifier",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tabIdentifier",
+              "app_version",
+              "signature_name",
+              "diagnostic_type"
+            ]
+          }
+        },
+        {
+          "name": "BuildProject",
+          "description": "Builds an Xcode project and waits until the build completes.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "buildForTesting": {
+                "description": "Whether to also build test targets that would not usually be included in a regular build",
+                "type": "boolean"
+              },
+              "tabIdentifier": {
+                "description": "The workspace tab identifier",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tabIdentifier"
+            ]
+          }
+        },
+        {
+          "name": "GetFileCompilerFlags",
+          "description": "Gets the additional per-file compiler flags for a single source file in a specific Xcode target — the same value shown in the Compiler Flags column of Target > Build Phases > Compile Sources. Returns an empty string when the file is a member of the target with no flags set. Use UpdateFileCompilerFlags to modify flags.\n\nNote: Per-file compiler flags are uncommon — most targets configure compilation through target build settings instead. Use this tool to inspect existing per-file flags (e.g. when checking why one file in a target compiles differently from its peers, such as adopting `-fbounds-safety` for a single file).\n\nNote about Swift: Values shown for `.swift` files may not actually affect builds because the unit of compilation for Swift is a module. Prefer OTHER_SWIFT_FLAGS at the target level.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "filePath": {
+                "description": "The path to the source file within the Xcode project organization (e.g., 'ProjectName/Sources/MyFile.swift'). An absolute or workspace-relative filesystem path is also accepted as a fallback.",
+                "type": "string"
+              },
+              "projectPath": {
+                "description": "The project-organization path of the .xcodeproj that owns the target (e.g., 'MyApp/MyApp.xcodeproj'). Only needed when the same target name exists in multiple projects in the workspace; omit otherwise.",
+                "type": "string"
+              },
+              "tabIdentifier": {
+                "description": "The workspace tab identifier.",
+                "type": "string"
+              },
+              "targetName": {
+                "description": "The name of the Xcode target whose build phase contains the source file.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tabIdentifier",
+              "targetName",
+              "filePath"
+            ]
+          }
+        },
+        {
+          "name": "RunSomeTests",
+          "description": "Runs specific tests using the active scheme's active test plan",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "tabIdentifier": {
+                "description": "The workspace tab identifier",
+                "type": "string"
+              },
+              "tests": {
+                "description": "Array of test specifiers to run. Each specifier contains 'targetName' and 'testIdentifier' fields. Use GetTestList action to discover available tests and their identifiers, then extract the 'targetName' and 'identifier' fields from the TestActionInfo results to construct TestActionSpecifier objects.",
+                "items": {
+                  "properties": {
+                    "targetName": {
+                      "description": "The test target name",
+                      "type": "string"
+                    },
+                    "testIdentifier": {
+                      "description": "Test identifier in XCTestIdentifier format",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "targetName",
+                    "testIdentifier"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "tabIdentifier",
+              "tests"
+            ]
+          }
+        },
+        {
+          "name": "XcodeSwitchScheme",
+          "description": "Changes the active scheme in the current Xcode workspace to the specified scheme.\nAccepts either a scheme's name or its disambiguated name (needed when multiple schemes share the same name).\nUse the XcodeListSchemes tool to discover available scheme names.\nThe active run destination may be adjusted automatically when the previous one isn't compatible with the newly selected scheme — and Xcode may pick a different *variant* (for example, switching from \"My Mac\" to \"My Mac (Mac Catalyst)\") even when the destination's display name appears similar. The response's `activeDestinationDisplayTitle` matches what XcodeListRunDestinations returns, so callers can detect such auto-resolutions without a follow-up list call.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "schemeName": {
+                "description": "The name of the scheme to make active. To resolve ambiguity when multiple schemes share the same name, use the disambiguated name returned by XcodeListSchemes (for example, \"MyScheme (MyProject)\").",
+                "type": "string"
+              },
+              "tabIdentifier": {
+                "description": "The workspace tab identifier.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tabIdentifier",
+              "schemeName"
+            ]
+          }
+        },
+        {
+          "name": "XcodeRM",
+          "description": "Removes files and directories from the Xcode project structure and optionally deletes the underlying files from the filesystem.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "deleteFiles": {
+                "description": "Also move the underlying files to Trash (defaults to true)",
+                "type": "boolean"
+              },
+              "path": {
+                "description": "The project path to remove (e.g., 'ProjectName/Sources/MyFile.swift')",
+                "type": "string"
+              },
+              "recursive": {
+                "description": "Remove directories and their contents recursively",
+                "type": "boolean"
+              },
+              "tabIdentifier": {
+                "description": "The workspace tab identifier",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tabIdentifier",
+              "path"
+            ]
+          }
+        },
+        {
+          "name": "StringCatalogEdit",
+          "description": "Inserts a translation for a given locale into a String Catalog. Before calling this tool, you MUST activate the `xcode-integration:translation` skill. Do not call this tool without first loading that skill's instructions.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "filePath": {
+                "description": "The path to the String Catalog",
+                "type": "string"
+              },
+              "stringKey": {
+                "description": "String key to translate",
+                "type": "string"
+              },
+              "stringSetTranslation": {
+                "description": "Array of translated values for string sets. Prefer typographically correct quotes for the target language (e.g., „...“ for German, «...» for French). All curly quotes must be escaped (e.g., \\u201E...\\u201C for German „...“)",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "tabIdentifier": {
+                "description": "The workspace tab identifier",
+                "type": "string"
+              },
+              "targetLocaleIdentifier": {
+                "description": "Identifier of the locale for which to insert the given translation",
+                "type": "string"
+              },
+              "templateTranslation": {
+                "description": "Translation with template + substitutions for varying a string by plural or for translating a string that is already varied by plural. Prefer typographically correct quotes for the target language (e.g., „...“ for German, «...» for French). All curly quotes must be escaped (e.g., \\u201E...\\u201C for German „...“)",
+                "properties": {
+                  "substitutions": {
+                    "description": "Array of substitution definitions",
+                    "items": {
+                      "properties": {
+                        "argNum": {
+                          "description": "Argument number corresponding to the format specifier position in the original string",
+                          "type": "integer"
+                        },
+                        "formatSpecifier": {
+                          "description": "Format specifier type without %.",
+                          "type": "string"
+                        },
+                        "name": {
+                          "description": "Name of the substitution placeholder",
+                          "type": "string"
+                        },
+                        "variants": {
+                          "description": "Dictionary mapping variation paths to translated values. Prefer typographically correct quotes for the target language (e.g., „...“ for German, «...» for French). All curly quotes must be escaped (e.g., \\u201E...\\u201C for German „...“)",
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "argNum",
+                        "formatSpecifier",
+                        "variants"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "template": {
+                    "description": "Template string containing substitution references. Prefer typographically correct quotes for the target language (e.g., „...“ for German, «...» for French). All curly quotes must be escaped (e.g., \\u201E...\\u201C for German „...“)",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "template",
+                  "substitutions"
+                ],
+                "type": "object"
+              },
+              "translation": {
+                "description": "Simple string translation for non-varied strings. Prefer typographically correct quotes for the target language (e.g., „...“ for German, «...» for French). All curly quotes must be escaped (e.g., \\u201E...\\u201C for German „...“). Refer to the `xcode-integration:translation` skill for details",
+                "type": "string"
+              },
+              "variationTranslation": {
+                "description": "Variation structure for strings with top-level plural, device, or width variations. Prefer typographically correct quotes for the target language (e.g., „...“ for German, «...» for French). All curly quotes must be escaped (e.g., \\u201E...\\u201C for German „...“)",
+                "properties": {
+                  "substitutions": {
+                    "description": "Optional array of substitution definitions for templates that reference substitutions. Prefer typographically correct quotes for the target language (e.g., „...“ for German, «...» for French). All curly quotes must be escaped (e.g., \\u201E...\\u201C for German „...“)",
+                    "items": {
+                      "properties": {
+                        "argNum": {
+                          "description": "Argument number corresponding to the format specifier position in the original string",
+                          "type": "integer"
+                        },
+                        "formatSpecifier": {
+                          "description": "Format specifier type without %.",
+                          "type": "string"
+                        },
+                        "name": {
+                          "description": "Name of the substitution placeholder",
+                          "type": "string"
+                        },
+                        "variants": {
+                          "description": "Dictionary mapping variation paths to translated values. Prefer typographically correct quotes for the target language (e.g., „...“ for German, «...» for French). All curly quotes must be escaped (e.g., \\u201E...\\u201C for German „...“)",
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "argNum",
+                        "formatSpecifier",
+                        "variants"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "topLevelVariation": {
+                    "description": "Dictionary mapping variation paths to template strings or translations. Prefer typographically correct quotes for the target language (e.g., „...“ for German, «...» for French). All curly quotes must be escaped (e.g., \\u201E...\\u201C for German „...“)",
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "topLevelVariation"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "tabIdentifier",
+              "filePath",
+              "stringKey",
+              "targetLocaleIdentifier"
+            ]
+          }
+        },
+        {
+          "name": "LocalizationPlanner",
+          "description": "Ensures the project is in a state where translations can be added. **Call this tool each time you are tasked with adding a language** to the project, or to translate an entire project. Before calling this tool, you MUST activate the `xcode-integration:translation-coordinator` skill. Do not call this tool without first loading that skill's instructions.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "tabIdentifier": {
+                "description": "The workspace tab identifier",
+                "type": "string"
+              },
+              "targetLocaleIdentifier": {
+                "description": "The locale identifier for which you want to translate",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tabIdentifier",
+              "targetLocaleIdentifier"
+            ]
+          }
+        },
+        {
+          "name": "DeviceInteractionSynthesize",
+          "description": "Synthesizes device events (tap, swipe, type, etc.) on a physical device or simulator\nand captures the resulting state.\n\nThis action provides a unified interface for device interaction. After executing the\nspecified interaction command, it captures a screenshot and UI hierarchy, returning\npaths to both files.\nUse this to:\n- Tap UI elements at specific coordinates\n- Swipe/scroll through content\n- Type text into fields\n- Press hardware buttons\n- Capture current device state (screenshot + hierarchy)\n- Change device orientation\n\nAlways use positions based on the most recent hierarchy dump. Never try to guess positions from a screenshot only.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "interactSessionKey": {
+                "description": "Device Interaction session key to work with. Taken from Start Device Interaction Session",
+                "type": "string"
+              },
+              "interactionCommand": {
+                "description": "The interaction command to execute (e.g., 't 100 200' for tap)",
+                "type": "string"
+              }
+            },
+            "required": [
+              "interactSessionKey"
+            ]
+          }
+        },
+        {
+          "name": "UpdateFileCompilerFlags",
+          "description": "Updates, appends or deletes the additional per-file compiler flags for a single source file in a specific Xcode target — the same value shown in the Compiler Flags column of Target > Build Phases > Compile Sources.\n\nNote: Per-file compiler flags should never be used when target build settings would suffice. Only use per-file compiler flags sparingly, when adding a flag to a specific file is absolutely required and is the only way to solve a problem (e.g. incrementally adopting `-fbounds-safety` by applying it to a single file only). Prefer UpdateTargetBuildSetting in any other case.\n\nAlways use this tool to update per-file compiler flags — do not edit project.pbxproj directly.\n\nNote about Swift: Per-file compiler flags on Swift sources are typically ignored by the build system because the unit of compilation for Swift is a module. The value still round-trips through the project, but it may not affect builds. Prefer OTHER_SWIFT_FLAGS at the target level (use UpdateTargetBuildSetting).",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "appendValue": {
+                "description": "Append the value to any existing compiler flags (separated by a single space) instead of replacing them. Has no effect when 'compilerFlags' is omitted.",
+                "type": "boolean"
+              },
+              "compilerFlags": {
+                "description": "The additional compiler flags to set on the file, as a single space-separated string (e.g. \"-DFOO=1 -Wno-unused-variable\"). To delete all per-file compiler flags for the file, omit this property.",
+                "type": "string"
+              },
+              "filePath": {
+                "description": "The path to the source file within the Xcode project organization (e.g., 'ProjectName/Sources/MyFile.swift'). An absolute or workspace-relative filesystem path is also accepted as a fallback.",
+                "type": "string"
+              },
+              "projectPath": {
+                "description": "The project-organization path of the .xcodeproj that owns the target (e.g., 'MyApp/MyApp.xcodeproj'). Only needed when the same target name exists in multiple projects in the workspace; omit otherwise.",
+                "type": "string"
+              },
+              "tabIdentifier": {
+                "description": "The workspace tab identifier.",
+                "type": "string"
+              },
+              "targetName": {
+                "description": "The name of the Xcode target whose build phase contains the source file.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tabIdentifier",
+              "targetName",
+              "filePath"
+            ]
+          }
+        },
+        {
+          "name": "GetTestList",
+          "description": "Gets all available tests from the active scheme's active test plan. Results are limited to 100 tests. The complete list is written to fullTestListPath in grep-friendly format. Use grep with keys like TEST_TARGET, TEST_IDENTIFIER, or TEST_FILE_PATH to find specific tests.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "tabIdentifier": {
+                "description": "The workspace tab identifier",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tabIdentifier"
+            ]
+          }
+        }
+      ],
+      "resources": [],
+      "cachedAt": 1783101295777
+    }
+  }
+}

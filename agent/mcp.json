@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "xcode": {
+      "command": "xcrun",
+      "args": ["mcpbridge"]
+    },
+ "better-auth": {
+    "url": "https://mcp.better-auth.com/mcp"
+  }
+  }
+}

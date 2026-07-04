@@ -3,7 +3,10 @@
   "private": true,
   "dependencies": {
     "pi-ask-user": "^0.11.2",
-    "pi-subagents": "^0.31.0",
+    "pi-intercom": "^0.6.0",
+    "pi-mcp-adapter": "^2.11.0",
+    "pi-prompt-template-model": "^0.10.0",
+    "pi-subagents": "^0.33.1",
     "pi-web-access": "^0.13.0"
   }
 }
