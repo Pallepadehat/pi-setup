@@ -2,7 +2,7 @@
   "lastChangelogVersion": "0.80.3",
   "defaultProvider": "ordbogen",
   "defaultModel": "odin-2-l",
-  "defaultThinkingLevel": "medium",
+  "defaultThinkingLevel": "xhigh",
   "enableInstallTelemetry": false,
   "theme": "github-dark-default",
   "packages": [
