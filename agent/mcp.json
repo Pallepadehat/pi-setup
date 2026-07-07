@@ -1,11 +1,7 @@
 {
   "mcpServers": {
-    "xcode": {
-      "command": "xcrun",
-      "args": ["mcpbridge"]
-    },
- "better-auth": {
-    "url": "https://mcp.better-auth.com/mcp"
-  }
+    "Roblox_Studio": {
+      "command": "/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP"
+    }
   }
 }

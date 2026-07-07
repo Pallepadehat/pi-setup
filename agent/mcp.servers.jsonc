@@ -1,0 +1,14 @@
+// Disabled MCP servers — kept here for reference. pi only parses mcp.json
+// (plain JSON.parse, no comments), so anything you want active must move
+// into mcpServers there.
+{
+  "mcpServers": {
+    // "xcode": {
+    //   "command": "xcrun",
+    //   "args": ["mcpbridge"]
+    // },
+    // "better-auth": {
+    //   "url": "https://mcp.better-auth.com/mcp"
+    // }
+  },
+}
