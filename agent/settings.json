@@ -1,8 +1,8 @@
 {
-  "lastChangelogVersion": "0.80.3",
+  "lastChangelogVersion": "0.83.0",
   "defaultProvider": "ordbogen",
   "defaultModel": "odin-2-l",
-  "defaultThinkingLevel": "high",
+  "defaultThinkingLevel": "xhigh",
   "enableInstallTelemetry": false,
   "theme": "github-dark-default",
   "packages": [

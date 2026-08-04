@@ -1,7 +1,11 @@
 {
   "mcpServers": {
-    "Roblox_Studio": {
-      "command": "/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP"
+    "xcode": {
+      "command": "xcrun",
+      "args": ["mcpbridge"]
+    },
+    "ping-server": {
+      "url": "http://localhost:3000/mcp"
     }
   }
 }
