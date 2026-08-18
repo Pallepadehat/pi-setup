@@ -940,7 +940,7 @@
       {
         "id": "grok-4.5",
         "name": "Grok 4.5",
-        "api": "openai-completions",
+        "api": "openai-responses",
         "provider": "github-copilot",
         "baseUrl": "https://api.individual.githubcopilot.com",
         "reasoning": true,
@@ -971,10 +971,14 @@
           "Editor-Plugin-Version": "copilot-chat/0.35.0",
           "Copilot-Integration-Id": "vscode-chat"
         },
-        "compat": {
-          "supportsStore": false,
-          "supportsDeveloperRole": false,
-          "supportsReasoningEffort": false
+        "thinkingLevelMap": {
+          "off": null,
+          "minimal": null,
+          "low": "low",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": null,
+          "max": null
         }
       },
       {
@@ -996,6 +1000,37 @@
         },
         "contextWindow": 256000,
         "maxTokens": 32000,
+        "headers": {
+          "User-Agent": "GitHubCopilotChat/0.35.0",
+          "Editor-Version": "vscode/1.107.0",
+          "Editor-Plugin-Version": "copilot-chat/0.35.0",
+          "Copilot-Integration-Id": "vscode-chat"
+        },
+        "compat": {
+          "supportsStore": false,
+          "supportsDeveloperRole": false,
+          "supportsReasoningEffort": false
+        }
+      },
+      {
+        "id": "kimi-k3",
+        "name": "Kimi K3",
+        "api": "openai-completions",
+        "provider": "github-copilot",
+        "baseUrl": "https://api.individual.githubcopilot.com",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 0.95,
+          "output": 4,
+          "cacheRead": 0.19,
+          "cacheWrite": 0
+        },
+        "contextWindow": 1048576,
+        "maxTokens": 131072,
         "headers": {
           "User-Agent": "GitHubCopilotChat/0.35.0",
           "Editor-Version": "vscode/1.107.0",
@@ -1043,9 +1078,9 @@
         }
       }
     ],
-    "checkedAt": 1785835706886,
-    "lastModified": 1785832783000,
-    "etag": "W/\"6deff5119ac5bffe8fd793fd0e562401\""
+    "checkedAt": 1786099062547,
+    "lastModified": 1786098917000,
+    "etag": "W/\"335adf891b521321ae4a07eacab9106c\""
   },
   "openai-codex": {
     "models": [
@@ -1212,6 +1247,7 @@
         },
         "compat": {
           "supportsOpenAIGrammarTools": true,
+          "supportsAdditionalTools": true,
           "supportsToolSearch": true
         }
       },
@@ -1250,6 +1286,7 @@
         },
         "compat": {
           "supportsOpenAIGrammarTools": true,
+          "supportsAdditionalTools": true,
           "supportsToolSearch": true
         }
       },
@@ -1288,12 +1325,13 @@
         },
         "compat": {
           "supportsOpenAIGrammarTools": true,
+          "supportsAdditionalTools": true,
           "supportsToolSearch": true
         }
       }
     ],
-    "checkedAt": 1785835703477,
-    "lastModified": 1785502727000,
-    "etag": "W/\"400cac2d73673d9fff4c7d0ed22691b0\""
+    "checkedAt": 1787034167006,
+    "lastModified": 1786365287000,
+    "etag": "W/\"7572a78e60b78526600ed2a9b74b579d\""
   }
 }

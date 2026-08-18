@@ -2693,7 +2693,114 @@
       ],
       "resources": [],
       "prompts": [],
-      "cachedAt": 1785837401246
+      "cachedAt": 1785839257834
+    },
+    "ordbogen-internal": {
+      "configHash": "8548660b502ddb1f56b449f1c69e7d1291740b21f3fea7c1133f91563e2d9f1e",
+      "tools": [
+        {
+          "name": "ping",
+          "description": "Check if the server is alive",
+          "inputSchema": {
+            "type": "object",
+            "properties": {}
+          }
+        },
+        {
+          "name": "grammatip_lookup_user",
+          "description": "Look up a Grammatip Admin v2 user by ID or email address. WARNING: Returns PII — only use with internal Ordbogen models.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "User ID or email address"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "$schema": "http://json-schema.org/draft-07/schema#"
+          }
+        },
+        {
+          "name": "grammatip_lookup_institution",
+          "description": "Look up a Grammatip Admin v2 institution by ID.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "institutionId": {
+                "type": "string",
+                "description": "Institution ID"
+              }
+            },
+            "required": [
+              "institutionId"
+            ],
+            "$schema": "http://json-schema.org/draft-07/schema#"
+          }
+        },
+        {
+          "name": "grammatip_transfer_assignment",
+          "description": "Transfer a Grammatip Admin v2 assignment to a different user. WARNING: Handles PII — only use with internal Ordbogen models. Destructive operation.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "assignmentId": {
+                "type": "string",
+                "description": "The ID of the assignment to transfer"
+              },
+              "targetUserId": {
+                "type": "string",
+                "description": "The user ID to transfer the assignment to"
+              }
+            },
+            "required": [
+              "assignmentId",
+              "targetUserId"
+            ],
+            "$schema": "http://json-schema.org/draft-07/schema#"
+          }
+        },
+        {
+          "name": "grammatip_delete_assignment",
+          "description": "Delete a Grammatip Admin v2 assignment. WARNING: Handles PII — only use with internal Ordbogen models. Destructive operation.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "assignmentId": {
+                "type": "string",
+                "description": "The ID of the assignment to delete"
+              }
+            },
+            "required": [
+              "assignmentId"
+            ],
+            "$schema": "http://json-schema.org/draft-07/schema#"
+          }
+        }
+      ],
+      "resources": [],
+      "prompts": [
+        {
+          "name": "grammatip_support_summary",
+          "title": "Grammatip: Support Case Summary",
+          "description": "Generate a summary of a Grammatip support case for internal handover.",
+          "arguments": [
+            {
+              "name": "userId",
+              "description": "The Grammatip user ID involved in the case",
+              "required": true
+            },
+            {
+              "name": "issue",
+              "description": "A brief description of the support issue",
+              "required": true
+            }
+          ]
+        }
+      ],
+      "cachedAt": 1785920026554
     }
   }
 }

@@ -4,7 +4,7 @@
       "command": "xcrun",
       "args": ["mcpbridge"]
     },
-    "ping-server": {
+    "ordbogen-internal": {
       "url": "http://localhost:3000/mcp"
     }
   }
